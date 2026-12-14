@@ -1,0 +1,87 @@
+version: "v0.4"
+project:
+  name: "Power gaps between triples of powerful numbers (Erdős 364, spacing variant)"
+  description: >-
+    Let a(k) enumerate the powerful natural numbers in increasing order,
+    including zero. There is a real c > 0 such that a(k+2) - a(k) > a(k)^c
+    for every natural k. The proof bounds the first of three distinct
+    powerful numbers by a fixed power of their span. It uses the formal
+    proofs of classical and higher abc in the submitted source. It gives
+    no numerical exponent and leaves open whether any three consecutive
+    integers are powerful.
+  authors: ["Hieu Le"]
+  responsible_maintainers: ["Hieu Le"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11N25, 11D75]
+sources:
+  - title: "Problems and results on number theoretic properties of consecutive integers and related questions"
+    authors: ["Paul Erdős"]
+    type: paper
+    location: "Congressus Numerantium XVI (1976), 25–44, p. 31. https://users.renyi.hu/~p_erdos/1976-39.pdf#page=7"
+    relationship: background
+    note: "Source of the conjecture on gaps two indices apart for 2-powerful numbers."
+  - title: "Three moving shifts from four-term abc"
+    authors: ["Hieu Le"]
+    type: other
+    location: "https://github.com/hieu-lee/legendre-conjecture/blob/52fee368d9c70f04bc9696941790d1720ca455ff/docs/17-moving-radical.md"
+    relationship: adapts
+    note: >-
+      The uniform radical estimate originally controlled factor rows near squares.
+      Here it bounds spans of triples of powerful numbers, including small spans.
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    location: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    relationship: background
+    note: "The accompanying Lean proofs supply the two abc inputs."
+  - title: "Erdős Problem 364"
+    authors: ["Thomas Bloom"]
+    type: other
+    location: "https://www.erdosproblems.com/364"
+    relationship: background
+    note: "The main question concerns consecutive integers. Only the spacing variant is addressed."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/7b465cb0ddde5a4b2c23aad4f2c545ce8600ae14"
+    relationship: adapts
+    note: "The statement Erdos364.erdos_364.variants.strong and predicates Nat.Full and Nat.Powerful."
+  - id: "https://github.com/hieu-lee/legendre-conjecture/tree/52fee368d9c70f04bc9696941790d1720ca455ff"
+    relationship: builds-on
+    note: "The moving radical proof in Gap adapts this project to use source imports."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: builds-on
+    note: "Source for the classical and higher abc proofs under OAI."
+  - id: "https://github.com/markprizmic1-source/openai-math-lean436/tree/0a39fb52b8a2f36603dd3e776b2a05e86658d0e1"
+    relationship: builds-on
+    note: "Mark Vladimir Prizmic's partial Lean 4.36 port of OpenAI's proofs, prepared with Claude."
+status:
+  scope: "Only Erdos364.erdos_364.variants.strong. No assumption of abc in the statement."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "Codex"
+      tool_setup: >-
+        Identified the application of the three-shift bound, derived the
+        spacing estimate, wrote the Lean proof and packaging, adapted the
+        upstream dependencies and ran verification under maintainer direction.
+  notes: >-
+    Hieu Le directed the research and authorized publication. The three-shift
+    argument comes from earlier AI-assisted work in the Legendre project.
+    OpenAI and the cited port supply most of the dependency code.
+fidelity:
+  divergences: >-
+    The target matches the spacing variant in Formal Conjectures up to binder
+    naming. The solution counts zero, as does the source definition. There
+    is no claim of a first proof or a resolution of the main problem.
+review:
+  status: agent-reviewed
+  reviewers: ["Codex"]
+  notes: >-
+    Agent review of the package and its correspondence to the problem.
+    No claim of independent human peer review. The single deliberate
+    placeholder in Challenge.lean is excluded from the Solution counts.
